@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091820">
+<title>第七次退回 · 第十三座灯塔 · 赴蜃</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 40% 15%,#193543,#07141b 68%);color:#e4ebe5;font:16px/1.55 system-ui,"Microsoft Yahei",sans-serif;min-height:100svh;display:grid;align-items:center;padding:32px 3vw}button,summary{touch-action:manipulation;cursor:pointer}button{font:inherit;color:inherit;border:none;background:none;padding:0;-webkit-tap-highlight-color:transparent}button:focus-visible,summary:focus-visible{outline:3px solid #ffc06e;outline-offset:3px}button:active{transform:translateY(2px)}button:disabled{cursor:default}svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.23em}
+main{width:min(1100px,100%);margin:auto;display:grid;grid-template-columns:48% 52%;background:#10232b;border:1px solid #5c675e;box-shadow:0 25px 85px #0008;border-radius:16px;overflow:hidden}
+#sea{position:relative;isolation:isolate;min-height:638px;background:#0c1f29;overflow:hidden}
+.view{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 42%;z-index:-2;opacity:0;transition:opacity .17s}
+.view:first-child,#sea[data-view="lit"] .lit,#sea[data-view="fog"] .fog{opacity:1}
+#sea:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#06141c80,transparent 28%,transparent 44%,#04151ef5 96%),linear-gradient(90deg,#03111a5c,transparent 80%)}
+.brand{position:absolute;top:30px;left:34px;display:flex;align-items:center;gap:12px;color:#f6ddb0;letter-spacing:.17em;font:600 17px Georgia,SimSun,serif}.brand svg{height:38px;width:30px;stroke-width:1.4}.brand small{font:12px Georgia;letter-spacing:.08em;color:#ffe1ae;border-left:1px solid #ccbb9870;padding-left:10px}
+.story{position:absolute;bottom:42px;left:36px;right:28px}.story span{color:#ffcf8b;font-size:14px;letter-spacing:.1em}.story span:before{content:'';display:inline-block;width:34px;border-top:1px solid;vertical-align:middle;margin-right:12px}
+h1{margin:9px 0 15px;font:600 clamp(34px,4vw,54px)/1.25 "Songti SC",SimSun,serif;letter-spacing:.09em;color:#fff4dc;text-shadow:0 2px 10px #051017}.story p{margin:0;font-size:17px;color:#dee9ea;line-height:1.8;text-wrap:pretty}
+#desk{position:relative;padding:32px 36px 30px;border-left:3px solid #745232;background:repeating-linear-gradient(2deg,#ffffff03 0 1px,transparent 1px 4px),radial-gradient(ellipse at 20% 0%,#30434a,#13252b 53%,#0b1a20);box-shadow:inset 2px 0 #deae65,inset 0 1px #ffffff1c}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{margin:0;color:#fbe5bc;font:600 26px/1.35 "Songti SC",SimSun,serif;letter-spacing:.09em}
+#sound{font-size:14px;color:#c3d2d2;min-height:44px;min-width:70px}#sound svg{margin-right:7px}
+#mode{color:#ffc87e;font-size:14px}#instruction{margin:6px 0 21px;color:#c3d1d2;font-size:15px}
+#rack{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #907455;border-radius:10px;padding:19px 12px 15px;background:linear-gradient(165deg,#1a2c32,#0b181e);box-shadow:0 3px 0 #09141a,inset 0 0 0 4px #0c191c,inset 0 0 22px #000a}
+.rivet{position:absolute;width:8px;height:8px;border-radius:50%;background:linear-gradient(130deg,#efcb84 15%,#967044 43%,#382813 44% 55%,#cc9d60 56%,#614023);box-shadow:0 1px 2px #000}
+.channel{display:grid;justify-items:center;align-content:start;position:relative;padding:4px 0 0;isolation:isolate}
+.channel+.channel{border-left:1px solid #4b5655}
+.channel:before{content:'';position:absolute;inset:-6px 2px;z-index:-1;border-radius:4px;transition:.15s}
+.channel.active:before{box-shadow:inset 0 0 34px #fcc16b38;outline:1px solid #f5b757}
+.channel h3{margin:0;color:#c8d4d1;font-size:15px;letter-spacing:.12em;font-weight:500}.active h3{color:#ffe5a1}
+.light{display:grid;justify-items:center;width:89%;margin:14px 0 12px;gap:7px;font-size:15px;color:#bdd0d4}
+.bezel{position:relative;display:grid;place-items:center;width:clamp(70px,7.4vw,101px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#ffffff06 0 1deg,#17120616 1.5deg 3deg),conic-gradient(#b57c41,#604522,#cca36a,#643619,#bf8746,#f6daa3,#b57c41);box-shadow:0 3px 0 #463017,0 5px 10px #020507,inset 0 0 1px 2px #d4af76}
+.bezel:before{content:'';width:79%;height:79%;border-radius:50%;background:radial-gradient(ellipse at 37% 25%,#667377,#293a40 34%,#0d181f 78%);box-shadow:0 0 0 3px #3a2b1f,inset 0 0 7px 4px #0009}
+.bezel:after{content:'';position:absolute;inset:17% 23% 56%;border-radius:50%;transform:rotate(-16deg);background:linear-gradient(#ffffff62,#ffffff02)}
+.light[aria-pressed=true] .bezel:before{background:radial-gradient(ellipse at 43% 34%,#fffbe0 8%,#ffe598 36%,#ffb632 64%,#a24011 90%);box-shadow:0 0 0 3px #703c1c,0 0 25px #ffb73b72,inset 0 0 6px 2px #fff2be}
+.light[aria-pressed=true]{color:#ffda92}
+.mist{width:81%;max-width:121px;height:46px;border-radius:6px;box-shadow:inset 0 0 0 1px #49606b,0 2px 1px #040a0ea1;background:linear-gradient(#253a42,#17272e);color:#b6c9cd;font-size:15px}
+.mist[aria-pressed=true]{background:linear-gradient(180deg,#d1e4e4,#96b5c3);color:#122631;box-shadow:inset 0 1px 4px #394d62,0 0 0 1px #779397}
+.mist svg{margin-right:7px}.read{margin-top:14px;font-size:15px;color:#bac9c9}.read b{font-weight:600;color:#ffdc98}
+.actions{display:grid;grid-template-columns:1fr 36%;gap:12px;margin:22px 0 13px}.actions button{border-radius:7px;min-height:53px;font-weight:600}
+#send{font-size:18px;letter-spacing:.09em;color:#38220f;background:linear-gradient(175deg,#ffe09d,#e0a55e 64%,#c68d4c);box-shadow:inset 0 1px 2px #ffefc5,0 3px 0 #7d502a,0 5px 8px #03080f77}
+#reset{border:1px solid #6e8182;color:#deebe7;font-size:15px}#reset svg,#send svg{margin-right:8px}
+#status{margin:0;color:#c7d6d5;font-size:14px;min-height:23px;text-align:center}
+#receipt{position:relative;background:repeating-linear-gradient(92deg,#623f1104 0 1px,transparent 1px 5px),linear-gradient(105deg,#ecd6a9,#f8e9c9 48%,#e8d0a3);color:#362c23;margin-top:19px;padding:19px 20px 15px;box-shadow:0 6px 10px #0004;border-radius:2px}
+#receipt:before{content:'';position:absolute;inset:0 0 auto;height:6px;background:radial-gradient(circle at center top,#122228 3px,transparent 3.5px) 0 0/13px 6px repeat-x}
+#receipt h3{font:600 17px SimSun,serif;margin:0 0 9px}#receipt p{margin:6px 0;font-size:15px}
+#record{font-weight:600;letter-spacing:.05em}
+#stamp{position:absolute;top:19px;right:16px;transform:rotate(-9deg);border:4px double currentColor;padding:3px 10px;color:#a0291d;font:bold 25px SimSun,serif;letter-spacing:.1em}
+#stamp.pass{color:#21574c}
+#receipt.hit #stamp{animation:stamp .3s ease-out}
+@keyframes stamp{0%{transform:rotate(-14deg) scale(1.7);opacity:0}75%{transform:rotate(-8deg) scale(.94)}}
+details{margin-top:12px;border-top:1px dashed #9e8052;padding-top:4px}summary{padding:10px 0;color:#77361f;font-weight:650}#receipt details p{margin:0 0 10px}
+@media(hover:hover){button:not(:disabled):hover{filter:brightness(1.14)}summary:hover{text-decoration:underline}}
+@media(max-width:820px){
+ body{display:block;padding:0}main{display:block;max-width:580px;border:0;border-radius:0}#sea{min-height:0;height:clamp(208px,calc(100svh - 445px),46svh);max-height:430px}
+ .brand{top:17px;left:20px;font-size:14px;gap:9px}.brand svg{width:22px;height:29px}
+ .view{object-position:66% 36%}.story{bottom:19px;left:21px;right:15px}.story span{font-size:13px}.story p{font-size:15px;line-height:1.6}
+ h1{margin:4px 0 8px;font-size:32px}#desk{border-left:none;border-top:2px solid #ab8147;box-shadow:inset 0 2px #45331d;padding:13px 17px calc(20px + env(safe-area-inset-bottom));min-height:54svh}
+ h2{font-size:22px}#instruction{font-size:14px;margin:0 0 13px}.light{margin:10px 0 9px;gap:4px}
+ .bezel{width:clamp(59px,18.6vw,84px)}#rack{padding:14px 7px}.read{margin-top:10px;font-size:14px}
+ .actions{margin:16px 0 11px;gap:9px}.actions button{min-height:48px}
+ #status{font-size:14px}.channel h3{font-size:14px}#receipt{padding:17px 13px 11px}#stamp{font-size:21px;right:12px}.mist{width:86%;font-size:14px}
+}
+@media(max-width:360px){.story p,#instruction,#status{font-size:13px}.mist svg{margin-right:3px}#desk{padding-left:11px;padding-right:11px}#reset{font-size:14px}.story{left:15px}#stamp{font-size:17px}}
+@media(max-height:670px) and (max-width:820px){#sea{height:179px;min-height:179px}.story{bottom:12px}.brand{top:9px}.story span{display:none}h1{font-size:26px}.bezel{width:56px}.light{margin:7px 0}.read{margin-top:6px}#desk{padding-top:6px}#rack{padding:11px 6px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+
+<body>
+<main>
+<section id="sea" data-view="lit" aria-label="海峡灯塔">
+<img class="view" src="../img/dark.jpg" alt=""><img class="view lit" src="../img/lit.jpg" alt=""><img class="view fog" src="../img/fog.jpg" alt="">
+<a href="../index.html" class="brand" aria-label="回到赴蜃 · 第十三座灯塔系列首页" style="text-decoration:none"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M11 13V7l5-4 5 4v6M9 13h14M12 14L8 34m12-20 4 20M10 7h12M16 2V0M7 10 1 8m6 5-6 2m24-5 6-2m-6 5 6 2M12 23l9-4M11 29l11-4M3 35q3-3 7 0t7 0 7 0 6 0"/></svg>第十三座灯塔<small>赴蜃 · 首页 ↗</small></a>
+<div class="story"><span>13-07 号信</span><h1>第七次退回</h1>
+<p>对岸连发三次亮灯，砾岛却只看见一次。<br>只拨开一拍的雾，信能寄出去吗？</p></div>
+</section>
+<section id="desk" aria-label="三拍发报台">
+<header><h2>三拍发报台</h2><button id="sound" aria-pressed="false"></button></header>
+<p id="instruction">点铜灯切换亮暗，点下方的雾键改变海况。</p>
+<div id="rack"></div>
+<div class="actions"><button id="send"><svg viewBox="0 0 24 24"><path d="m5 4 14 8-14 8z" fill="currentColor" stroke="none"/></svg><span>发报</span></button>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></svg>恢复原片</button></div>
+<p id="status" role="status"></p>
+<article id="receipt" hidden aria-label="收报回执">
+<h3 id="ticket"></h3><div id="stamp"></div>
+<p id="record"></p>
+<p id="reason"></p>
+<details><summary>为什么要发三拍？</summary>
+<p>片里只有一个决定。放行就连亮三次，退回就连暗三次。每响一次钟，砾岛就记一拍，没看见光也记作暗。</p>
+<p>三拍里，哪种读数多就认哪种。这叫<strong>多数表决</strong>。只要有两拍读对，即使看错一拍，原来的决定也能保住。</p>
+<p>13-07 号信碰上了连着两拍的雾。三次亮灯只剩一次被看见，于是机器盖下第七枚退回印，账上又多了一笔回信费。</p>
+<p>回看正片，00:37 是砾岛收报，01:29 是对岸原录。两份记录上的信号不同，信件编号却相同。</p>
+<p><b>留给下一集</b>　如果雾总是连着来，把三拍挨在一起发，还可靠吗？</p>
+</details>
+</article>
+</section>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),rack=$('#rack'),send=$('#send'),receipt=$('#receipt'),sea=$('#sea'),sound=$('#sound'),statusEl=$('#status'),fold=$('details');
+const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+const mistIcon=icon('M4 7h13M7 12h14M3 17h13M20 7h1M3 12h1M19 17h1');
+const clearIcon=icon('M3 14h11a3 3 0 1 0-3-3M4 9h2M6 18h12a2 2 0 1 0-2-2');
+let light=[1,1,1],fog=[1,1,0],busy=false,playing=false,audioCtx,finished=false,epoch=0;
+const names=['第一拍','第二拍','第三拍'],beats=[],word=x=>x?'亮':'暗',describe=arr=>arr.map(word).join(' · '),original=()=>light.join('')==='111'&&fog.join('')==='110';
+function wake(){try{audioCtx??=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return true}catch(e){return false}}
+function note(freq,len=.1,vol=.07){
+ if(!playing||!audioCtx)return;
+ const ac=audioCtx,t=ac.currentTime;
+ for(const mult of [1,2.71]){
+ const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=freq*mult;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol/mult,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(ac.destination);o.start();o.stop(t+len+.01)}
+}
+function soundLabel(){sound.innerHTML=icon('M3 9h4l5-4v14l-5-4H3z '+(playing?'M16 9q3 3 0 6M19 6q6 6 0 12':'M16 10l5 5m0-5-5 5'))+(playing?'声音开':'声音关');sound.setAttribute('aria-pressed',playing)}
+soundLabel();sound.onclick=()=>{playing=!playing&&wake();soundLabel();note(440,.26)};
+for(let i=0;i<3;i++){
+ const c=document.createElement('div');c.className='channel';c.innerHTML='<h3>'+names[i]+'</h3><button class="light"><span class="bezel"></span><span></span></button><button class="mist"></button><div class="read">收 <b>—</b></div>';
+ rack.append(c);
+ const lamp=c.querySelector('.light'),mist=c.querySelector('.mist'),r=c.querySelector('b');
+ beats.push({c,lamp,mist,r});
+ lamp.onclick=()=>edit(i,light);mist.onclick=()=>edit(i,fog)
+}
+for(const x of ['left','right'])for(const y of ['top','bottom'])rack.insertAdjacentHTML('beforeend','<i class="rivet" style="'+x+':7px;'+y+':7px"></i>');
+function change(){
+ finished=false;receipt.hidden=true;fold.open=false;receipt.classList.remove('hit');send.querySelector('span').textContent='发报';
+ beats.forEach(({c,lamp,mist,r},i)=>{
+  c.classList.remove('active');r.textContent='—';
+  lamp.lastElementChild.textContent=word(light[i]);mist.innerHTML=(fog[i]?mistIcon:clearIcon)+(fog[i]?'有雾':'无雾');
+  lamp.setAttribute('aria-label',names[i]+'发灯，当前'+word(light[i]));mist.setAttribute('aria-label',names[i]+'，当前'+(fog[i]?'有雾':'无雾'));
+  lamp.setAttribute('aria-pressed',!!light[i]);mist.setAttribute('aria-pressed',!!fog[i])
+ });
+ statusEl.textContent=(original()?'片中设定':'自由试验')+'　·　三拍中至少两亮放行';
+}
+function edit(i,arr){
+ if(busy)return;
+ arr[i]=1-arr[i];change();sea.dataset.view=fog[i]?'fog':light[i]?'lit':'dark';
+ note(arr[i]?510:260)
+}
+function lock(b){busy=b;send.disabled=b;for(const {lamp,mist} of beats)lamp.disabled=mist.disabled=b}
+$('#reset').onclick=()=>{epoch++;lock(false);light=[1,1,1];fog=[1,1,0];change();sea.dataset.view='lit';note(300,.16);statusEl.textContent='已恢复片中设定，点发报重现第七次退回。'};
+function decode(tx,cover){
+ const rx=tx.map((bit,i)=>bit&&!cover[i]?1:0),n=rx.reduce((a,b)=>a+b,0);
+ return {rx,n,pass:n>=2,lost:tx.reduce((a,b)=>a+b,0)-n}
+}
+function result({rx,n,pass,lost}){
+ const story=original();
+ $('#ticket').textContent=story?'13-07 · 原片回执':'13-07 · 试验回执';
+ $('#stamp').textContent=pass?'放行':'退回';$('#stamp').className=pass?'pass':'';
+ $('#record').innerHTML='发出　'+describe(light)+'<br>收到　'+describe(rx);
+ let reason=lost?'有'+lost+'拍的光被雾挡住了。':'没有亮灯被雾挡住。';
+ reason+='砾岛看见'+n+'次亮灯，'+(pass?'达到两亮的门槛，信件放行。':'不足两亮，信件退回。');
+ if(story)reason+='这是第七次退回，邮局又记了一笔回信费。';
+ else if(light.join('')==='111'&&n===2)reason+='比片里多看见一拍，这封信就能通过。';
+ else if(light.includes(0)&&light.includes(1))reason+='你发的是混合灯号。片里对岸把同一个决定连发三次。';
+ $('#reason').textContent=reason;receipt.hidden=false;receipt.classList.add('hit');finished=true;
+ statusEl.textContent=(story?'原片':'试验')+' · '+n+' 拍亮，'+(pass?'放行':'退回')+'。可改动一拍再试。';
+ send.querySelector('span').textContent='再发一次';note(pass?620:138,.29,.11);
+}
+const delay=ms=>new Promise(ok=>setTimeout(ok,ms));
+const show=el=>el.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+send.onclick=async()=>{
+ if(busy)return;
+ const job=++epoch;change();lock(true);if(playing)wake();
+ const res=decode(light,fog);sea.dataset.view="dark";await delay(220);if(job!==epoch)return;
+ for(let i=0;i<3;i++){
+  const {c,r}=beats[i];c.classList.add('active');note(370,.6,.095);
+  send.querySelector('span').textContent='发报中 '+(i+1)+'/3';
+  statusEl.textContent=names[i]+'　发出'+word(light[i])+'灯'+(fog[i]?'，有雾':'，无雾');
+  sea.dataset.view=light[i]?'lit':'dark';
+  await delay(350);if(job!==epoch)return;
+  if(fog[i])sea.dataset.view='fog';
+  await delay(350);if(job!==epoch)return;
+  r.textContent=word(res.rx[i]);note(res.rx[i]?720:175,.15);
+  statusEl.textContent=names[i]+'　'+(light[i]&&fog[i]?'光被雾挡住了':'砾岛收到'+word(res.rx[i])+'灯');
+  await delay(550);if(job!==epoch)return;
+  if(i<2){sea.dataset.view="dark";await delay(225);if(job!==epoch)return} c.classList.remove('active')
+ }
+ lock(false);result(res);show(receipt)
+};
+fold.ontoggle=()=>{if(fold.open)show(fold)};
+change();
+</script></body></html>
+
+
