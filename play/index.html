@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1726">
+<title>第十三座灯塔 · 四关连玩｜赴蜃</title>
+<meta name="description" content="对岸亮了三次，13-07 号信为什么又被退回？重放那一夜的灯光，亲手解开四道谜。">
+<meta property="og:title" content="第十三座灯塔 · 四关连玩">
+<meta property="og:image" content="https://inundatedli-source.github.io/lighthouse13/img/lit.jpg">
+<style>:root{--b:1px solid #ffcf8333;--sf:"Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+html,body,h1,p{margin:0}
+body{height:100dvh;background:#0a1726;color:#e8eef4;font:14px/1.55 system-ui,sans-serif;overflow-x:clip}
+body,.scene,.desk,.caption{display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #ffcf83;outline-offset:2px}
+button{min-height:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:var(--b);border-radius:2px;background:#fff1;cursor:pointer;transition:.15s}
+button:hover{filter:brightness(1.16);border-color:#ffcf8388}
+button:active{transform:translateY(1px)}
+[disabled]{opacity:.35;pointer-events:none}
+
+header,footer,.row,.success,.brand,nav,.tools,.actions{display:flex;align-items:center;gap:8px}
+header,footer,.row,.success{justify-content:space-between}
+header,footer{padding:5px 16px;background:#081422}
+header{border-bottom:var(--b)}
+footer{border-top:var(--b)}
+footer,nav b{font:12px monospace}
+.brand,nav span,#sound{white-space:nowrap}
+.brand{font:600 16px/1 var(--sf);letter-spacing:.14em}
+header svg,.kicker,.row b,output,.success{color:#ffcf83}
+header svg{flex:none}
+.brand svg{width:28px;height:28px}
+#sound svg{width:16px;height:16px}
+footer,nav button,.reset,.tools button{color:#9eb3c8}
+nav button{background:0 0;border-color:#0000;border-bottom-width:2px}
+nav .done{color:#e8eef4}
+nav [aria-current=step],.tools [aria-pressed=true]{color:#ffcf83;background:#ffcf831f;border-color:#ffcf83}
+nav .done::after,.success::after{flex:none;padding:1px 3px;font:10px/1 var(--sf);color:#ffcf83;border:1px solid;transform:rotate(-8deg)}
+nav .done::after{content:"印"}
+
+main{flex:1;display:grid;grid-template-columns:58% 42%}
+main,.scene{overflow:hidden}
+main,.scene,.desk,nav{min-width:0;min-height:0}
+.scene{position:relative;justify-content:flex-end;background:#050d17}
+.scene img,.scene::after{position:absolute;inset:0;pointer-events:none}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:74% 16%;opacity:0;transform:scale(1.04);filter:blur(2px);transition:.9s}
+.scene img.active{opacity:1;transform:none;filter:none}
+.scene::after{content:"";background:radial-gradient(35% 35% at 74% 24%,#ffcf8324,#0000 70%),linear-gradient(15deg,#060e18eb,#08132055 46%,#0000 75%)}
+.caption{position:relative;z-index:1;gap:6px;max-width:min(420px,64%);padding:20px;text-shadow:0 2px 12px #000b}
+.kicker{padding-left:8px;border-left:2px solid;font:11px/1 monospace;letter-spacing:.18em}
+h1{font:600 clamp(24px,2.7vw,36px)/1.18 var(--sf);letter-spacing:.08em}
+
+.desk{gap:10px;padding:14px 18px;overflow-y:auto;background:#0c1b2e;border-left:var(--b)}
+.row{padding-bottom:8px;border-bottom:var(--b)}
+.row b,output{font:600 13px/1 monospace}
+.row b::before{content:"● "}
+.chart,output{background:#06101c;border:var(--b)}
+.chart{padding:8px;box-shadow:inset 0 2px 12px #000b}
+.chart svg{display:block;width:100%;height:auto}
+.tools{flex-wrap:wrap}
+.tools button{flex:1;min-width:74px}
+[type=range]{flex:1 1 120px;min-width:0;min-height:44px;margin:0;accent-color:#ffcf83}
+output{min-width:48px;padding:6px 8px;text-align:right}
+.actions{margin-top:auto}
+.actions button{flex:1}
+button.primary{flex:1.4;font-weight:600;background:#ffcf83;border-color:#ffcf83;color:#0a1726;box-shadow:0 3px 0 #785018}
+.primary:active{transform:translateY(2px);box-shadow:none}
+.hint:empty,.success:empty{display:none}
+.hint,.success{padding:9px 12px;font-size:13px;background:#ffcf8314;border-left:2px solid #ffcf8388}
+.success{background:#ffcf8324;border:1px solid #ffcf8388;border-left:3px solid}
+.success::after{content:"核验";animation:s .3s both}
+
+@keyframes s{from{opacity:0;transform:scale(1.5) rotate(-18deg)}}
+@media(max-width:900px){
+body{height:auto}
+header,footer,.actions{flex-wrap:wrap}
+header,footer,.desk{padding:8px 12px}
+nav{order:3;flex:1 0 100%;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{padding:0 4px;background:#fff1;border-color:#ffcf8322}
+nav span{display:none}
+main{display:block}
+main,.desk{overflow:visible}
+.scene{min-height:230px}
+.caption{max-width:none;padding:36px 12px 12px}
+.desk{border:0;border-top:var(--b)}
+.actions button{flex:1 1 88px}
+}
+@media(prefers-reduced-motion:reduce){
+*,::before,::after{animation:none!important;transition:none!important}
+.scene img{transform:none;filter:none}
+}
+</style>
+<style>/* 关卡脚本新增的结尾、音频和反馈容器 */
+#status:empty,.tools:empty,.actions:empty{display:none}
+#sound{display:inline-flex;align-items:center;justify-content:center;gap:.42em;white-space:nowrap}
+.scene img{pointer-events:none}
+.task:focus,h1:focus{outline:none}
+.notes{padding:0;margin:0;list-style:none;counter-reset:chapter}
+.notes li{position:relative;counter-increment:chapter;padding:12px 0 12px 38px;font-size:15px;line-height:1.65;color:#d7e4ef;border-top:1px solid #ffcf8330}
+.notes li::before{content:counter(chapter,decimal-leading-zero);position:absolute;left:0;color:#ffcf83;font:20px Georgia,serif}
+.notes b{display:block;color:#ffcf83;letter-spacing:.08em}
+.chart:has(.notes){height:auto;background:none;border:none;padding:0}
+.tools output{white-space:nowrap;min-width:5em}
+.tools input[type=range]{min-width:0;flex:1;min-height:44px;accent-color:#ffcf83}
+button{touch-action:manipulation}
+.chart svg{max-width:100%}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* 保留双栏构图，按仪器实际高度居中，减少操作时的视线跳动。 */
+body{font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+nav [disabled]{opacity:.73}
+nav .done::after{content:"✓";font-family:system-ui}
+nav b,.kicker,footer,.row b,output{font-family:inherit}
+.desk{font-size:16px;line-height:1.75}
+.row b{font-size:18px;letter-spacing:.14em;font-family:var(--sf)}
+.reset,#sound{font-size:14px}
+.actions{margin-top:0}
+.tools button,.actions button{font-weight:500}
+.actions .primary{font-weight:700}
+.hint,.success{font-size:15px}
+.scene img{transition-duration:.35s}
+.caption{gap:12px}
+.kicker{font-size:13px;line-height:1.4}
+.lead{line-height:1.8;text-wrap:pretty}
+.task{min-height:3.5em}
+.chart .ch-svg .m{fill:#b7cae5}
+@media(min-width:901px){
+ header,footer{padding:10px 3vw}
+ .brand{font-size:20px}
+ .desk{padding:clamp(20px,3.4vw,60px);gap:clamp(12px,2.6vh,28px)}
+ .desk::before,.desk::after{content:"";margin-block:auto}
+ .desk>*{flex:none}
+ .desk::before{margin-top:0}
+ .desk::after{margin-bottom:0}
+ .desk .actions button{min-height:52px}
+ .caption{padding:clamp(32px,4vw,88px);max-width:min(92%,680px)}
+ h1{font-size:clamp(40px,4.4vw,82px);letter-spacing:.1em}
+ .lead{font-size:clamp(16px,1.3vw,23px)}
+ .chart{padding:10px}
+ .task{font-size:clamp(16px,1.22vw,21px)}
+ .desk .row{padding-bottom:14px}
+}
+@media(min-width:901px) and (max-width:1140px){
+ header,footer{padding-inline:14px}
+ .brand{font-size:16px}
+ nav{gap:2px}
+ nav button{padding-inline:5px}
+ .desk{padding:20px}
+}
+@media(min-width:901px) and (max-height:800px){
+ .desk{padding-block:14px;gap:14px}
+ .desk::after,.desk::before{content:none}
+ .desk .row{margin-top:auto}
+ .desk>:not(:empty):last-child,.desk .actions:has(+ :empty){margin-bottom:auto}
+}
+@media(max-width:900px){
+ .desk{padding:12px clamp(12px,4vw,36px) 20px;gap:12px}
+ .desk button{font-size:14px;padding-inline:6px}
+ .scene{min-height:clamp(200px,60vw,400px)}
+ .scene img{object-position:74% 6%}
+ .caption{padding:24px 5% 16px;gap:5px}
+ h1{font-size:clamp(26px,7vw,44px)}
+ .kicker{font-size:12px}
+ .lead{font-size:14px;line-height:1.5}
+ .chart{padding:2px}
+ nav b{font-size:14px}
+ .actions button{flex-basis:78px}
+ .hint,.success{font-size:14px}
+ .chart .ch-svg text.m{font-weight:600}
+}
+@media(max-width:360px){
+ .desk{padding:8px 10px 14px;gap:8px;font-size:15px}
+ .scene{min-height:188px}
+ .caption{padding-bottom:10px}
+ header{gap:4px;padding-block:4px}
+ .desk .tools button{font-size:13px;padding-inline:2px}
+ footer{font-size:11px}
+}
+</style>
+</head>
+<body>
+<noscript>请用支持 JavaScript 的浏览器打开这个链接。</noscript>
+<header>
+<div class="brand"><svg width="28" height="34" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 12h10l3 19H8zM8 12h16M12 11V6h8v5M10 6l6-4 6 4M2 5l7 3M2 11l7-2M23 8l7-3M23 9l7 2M2 35q4-3 7 0t7 0 7 0 7 0"/><path fill="currentColor" d="m11 20 11-5 1 5-13 5z"/></svg>第十三座灯塔</div>
+<nav aria-label="四集航程"></nav>
+<button id="sound" aria-pressed="false">音效</button>
+</header>
+<main>
+<section class="scene" aria-labelledby="title">
+<img alt="" src="../img/dark.jpg"><img alt="" src="../img/fog.jpg"><img alt="" src="../img/lit.jpg" class="active">
+<div class="caption"><p class="kicker"></p><h1 id="title" tabindex="-1"></h1><p class="lead"></p></div>
+</section>
+<aside class="desk" aria-label="操作台">
+<div class="row"><b id="device"></b><button class="reset">重试本关</button></div>
+<p class="task" tabindex="-1"></p>
+<div class="chart"></div>
+<div class="tools"></div>
+<div class="actions"></div>
+<div role="status" aria-live="polite" id="status"></div>
+</aside>
+</main>
+<footer><span>赴蜃原创　·　灯塔来信</span><span id="save"></span></footer>
+<script>(() => {
+  const E = s => String(s ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const pt = (d, a) => `<path d="${d}" ${a}/>`;
+  const xm = (x, y, r, w = 1.2) => pt(`M${x - r} ${y - r}L${x + r} ${y + r}M${x + r} ${y - r}L${x - r} ${y + r}`, `stroke="#8fa8d4" stroke-width="${w}" stroke-linecap="round"`);
+  const ci = (x, y, r, f, a = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${a}/>`;
+  const rc = (x, y, w, h, f, a = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${a}/>`;
+  const tx = (x, y, t, s = 9, a = '') => `<text x="${x}" y="${y}" font-size="${s}" ${a}>${t}</text>`;
+  const lg = (x, t) => rc(x, 10.5, 9, 8, '#ffcf83', 'rx="1.5"') + tx(x + 12, 18, '亮', 9, 'class="m"')
+    + rc(x + 34, 10.5, 9, 8, '#131f3b', 'rx="1.5" stroke="#3c5380"') + xm(x + 38.5, 14.5, 2.2, 1.1) + tx(x + 47, 18, t, 9, 'class="m"');
+  const cell = (x, y, w, h, on) => on
+    ? rc(x, y, w, h, '#ffcf83', 'rx="2"') + rc(x + 2, y + 1.5, w - 4, 1.5, '#fff6de', 'rx=".7" opacity=".7"')
+    : rc(x, y, w, h, '#131f3b', 'rx="2" stroke="#3c5380" stroke-width=".9"') + xm(x + w / 2, y + h / 2, Math.min(w, h) * .25);
+  const svg = (w, h, t, b) =>
+    `<svg class="ch-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="100%" role="img"><title>${E(t)}</title><style>.ch-svg{display:block;width:100%;height:auto;font:500 10px/1.2 system-ui,sans-serif;user-select:none}.ch-svg text{fill:#d6e4ff}.ch-svg .m{fill:#8da5cf}.ch-svg .a{fill:#ffcf83}.ch-svg .b{font-weight:700}.ch-svg .c{text-anchor:middle}.ch-svg .e{text-anchor:end}</style>${rc(0, 0, w, h, '#0b1326', 'rx="10" stroke="#22345a"')}${b}</svg>`;
+
+  function beats(bits = '???', labels = []) {
+    const s = (String(bits ?? '???') + '???').slice(0, 3), lb = Array.isArray(labels) ? labels : [];
+    let tk = '', g = tx(14, 18, '三拍光讯仪', 11, 'class="b"')
+      + ci(194, 14.5, 3.5, '#ffcf83') + tx(201, 18, '亮', 9, 'class="m"')
+      + ci(224, 14.5, 4, '#131f3b', 'stroke="#3c5380"') + xm(224, 14.5, 2.2, 1.1) + tx(232, 18, '暗', 9, 'class="m"')
+      + ci(258, 14.5, 4, '#131f3b', 'stroke="#536e9e" stroke-dasharray="2 1.5"') + tx(266, 18, '待验', 9, 'class="m"')
+      + rc(14, 28, 292, 72, '#0f1a33', 'rx="7" stroke="#1f3154"') + pt('M28 58H292', 'stroke="#283d66"');
+    for (let i = 0; i <= 22; i++) { const x = 28 + i * 12, d = (i - 3) % 4 ? 3.5 : 7; tk += `M${x} ${58 - d}V${58 + d}`; }
+    g += pt(tk, 'stroke="#354e7c"');
+    [64, 160, 256].forEach((x, i) => {
+      const c = s[i], on = c === '1', off = c === '0';
+      const hl = o => `<ellipse cx="${x - 3.5}" cy="53.8" rx="3.2" ry="1.5" transform="rotate(-28 ${x - 3.5} 53.8)" fill="#fff" opacity="${o}"/>`;
+      if (on) g += ci(x, 58, 20, '#ffcf83', 'opacity=".14"') + ci(x, 58, 15.5, '#ffcf83', 'opacity=".25"');
+      g += ci(x, 58, 13.5, on ? '#172544' : '#0d162c', `stroke="${on ? '#6c82ad' : off ? '#3d5480' : '#536e9e'}" stroke-width="1.3"${!on && !off ? ' stroke-dasharray="3 2.5"' : ''}`)
+        + ci(x, 58, 10.4, on ? '#ffcf83' : '#152340')
+        + (on ? ci(x - 1.5, 56.5, 5.2, '#fff5d8', 'opacity=".68"') + hl(.78) : off ? hl(.14) + xm(x, 58, 4.4, 1.7) : tx(x, 62.5, '?', 12, 'class="b c"'))
+        + tx(x, 91, E(lb[i] ?? `第${i + 1}拍`), 11, 'class="c"');
+    });
+    return svg(320, 112, `三拍信号灯 ${s}`, g);
+  }
+
+  function matrix(order = 'serial') {
+    const rd = order === 'round';
+    let g = tx(12, 18, `60拍矩阵·${rd ? '分轮' : '逐路'}`, 11, 'class="b"') + lg(178, '前3拍雾暗')
+      + rc(294, 10.5, 9, 8, 'none', 'rx="1.5" stroke="#ffcf83" stroke-dasharray="2 1.5"') + tx(307, 18, '01路', 9, 'class="a"')
+      + rc(42, 40, rd ? 46 : 16, rd ? 19 : 57, '#b8d0f5', 'rx="3.5" opacity=".14"')
+      + rc(42, 39.5, 16, 58, '#ffcf83', 'rx="3.5" fill-opacity=".06" stroke="#ffcf83" stroke-dasharray="2.5 2"');
+    for (let r = 0; r < 3; r++) {
+      g += tx(37, 53 + r * 19, `第${r + 1}次`, 9, 'class="m e"');
+      for (let c = 0; c < 20; c++) g += cell(44 + c * 15, 42 + r * 19, 12, 15, (rd ? r * 20 + c : c * 3 + r) >= 3);
+    }
+    [0, 2, 4, 9, 14, 19].forEach(c => { g += tx(50 + c * 15, 35, String(c + 1).padStart(2, '0'), 8.5, `class="c ${c ? 'm' : 'a b'}"`); });
+    g += tx(44, 113, '▲01路', 9, 'class="a"') + tx(341, 113, '20邮路 × 3次 · 始终前3拍雾遮', 9, 'class="m e"');
+    return svg(360, 124, `全港60拍矩阵（${rd ? '分轮' : '逐路'}）`, g);
+  }
+
+  function harbor(phase = 'fog') {
+    const p = phase === 'clear' || phase === 'ridge' ? phase : 'fog', rg = p === 'ridge';
+    const [sub, tag, ttl] = rg ? ['岩脊剖面', '截光', '全港20站与第10站岩脊剖面'] : p === 'clear' ? ['晴夜', '无雾', '全港20站观测（无雾）'] : ['雾夜', '海雾', '全港20站观测（有雾）'];
+    let g = tx(12, 18, `全港20站·${sub}`, 11, 'class="b"') + lg(208, '三轮暗')
+      + (rg ? pt('M300 14.5H312', 'stroke="#ffcf83" stroke-dasharray="2.5 2"') : ci(306, 14.5, 3, '#bfd5f5', `opacity="${p === 'fog' ? '.5' : '.85'}"`))
+      + tx(316, 18, tag, 9, `class="${rg ? 'a' : 'm'}"`);
+    if (rg) g += rc(171.5, 35, 15, 36, '#ffcf83', 'rx="3" fill-opacity=".08" stroke="#ffcf83" stroke-dasharray="2 1.5"');
+    for (let r = 0; r < 3; r++) {
+      g += tx(31, 44.5 + r * 11.5, `${r + 1}轮`, 8.5, 'class="m e"');
+      for (let c = 0; c < 20; c++) g += cell(38 + c * 15, 37 + r * 11.5, 12, 9.5, c < 5 || c > 13);
+    }
+    [0, 5, 9, 13, 19].forEach(c => { g += tx(44 + c * 15, 32, String(c + 1).padStart(2, '0'), 8.5, `class="c ${rg && c === 9 ? 'a b' : 'm'}"`); });
+    g += rc(12, 79, 336, 97, '#0d172e', 'rx="7" stroke="#1f3258"');
+    if (!rg) {
+      g += rc(13, 151, 334, 24, '#081022', 'rx="5"');
+      if (p === 'clear') [[46,93],[96,89],[152,95],[212,90],[272,94],[320,89]].forEach(([x, y]) => { g += ci(x, y, 1.1, '#c8dcff', 'opacity=".8"'); });
+      g += pt('M13 151V139Q72 135 112 128Q155 110 185 107Q220 112 254 129Q296 136 347 139V151Z', 'fill="#13213e"')
+        + pt('M13 151V144Q68 142 114 136Q158 122 184 121Q218 124 252 137Q298 142 347 144V151Z', 'fill="#1a2c4f" stroke="#2f4775" stroke-width=".9"');
+      for (let c = 0; c < 20; c++) {
+        const x = 44 + c * 15, on = c < 5 || c > 13, y = on ? 141 : 122 + Math.abs(c - 9) * 3.2;
+        g += on ? ci(x, y, 4.5, '#ffcf83', 'opacity=".24"') + ci(x, y, 1.8, '#ffcf83') + rc(x - 2, 157, 4, 1.3, '#ffcf83', 'opacity=".45"') : ci(x, y, 1.4, '#415b8c');
+      }
+      g += p === 'fog'
+        ? pt('M13 128Q95 114 178 126T347 123V148Q255 154 176 144T13 147Z', 'fill="#bfd5f5" opacity=".15"')
+          + pt('M13 140Q108 130 192 141T347 137V156Q248 161 168 153T13 156Z', 'fill="#d5e5ff" opacity=".18"')
+          + tx(340, 170, '海雾笼罩沿岸', 9, 'class="m e"')
+        : tx(340, 170, '晴夜无雾·沿岸海景', 9, 'class="m e"');
+    } else {
+      g += rc(13, 157, 334, 18, '#081022', 'rx="4"')
+        + pt('M13 102H347M13 126H347', 'stroke="#192a4c" stroke-dasharray="2 3"')
+        + pt('M58 109L342 83V93L176 98Z', 'fill="#ffcf83" opacity=".11"') + pt('M58 109L176 98L146 121L136 134Z', 'fill="#ffcf83" opacity=".2"')
+        + pt('M58 109L342 83', 'stroke="#ffcf83" opacity=".42"') + pt('M58 109L150 118', 'stroke="#ffcf83" stroke-width="1.6"')
+        + pt('M13 157V141H90L104 157Z', 'fill="#162542" stroke="#2d4470" stroke-width=".8"')
+        + pt('M52 141L55 113H61L64 141Z', 'fill="#273e6b" stroke="#85a2d4" stroke-width=".9"')
+        + ci(58, 109.5, 15, '#ffcf83', 'opacity=".16"') + ci(58, 109.5, 8.5, '#ffcf83', 'opacity=".32"') + ci(58, 109.5, 3.6, '#ffcf83') + ci(58, 109.5, 1.5, '#fff8e6')
+        + pt('M54 106H62L58 100Z', 'fill="#273e6b" stroke="#85a2d4" stroke-width=".8"')
+        + pt('M118 157L146 121L176 98L202 105L236 144L250 157Z', 'fill="#1c2d4f" stroke="#5470a3" stroke-width="1.2"')
+        + pt('M146 121L165 157M176 98L185 157M202 105L218 157', 'stroke="#2d4572" stroke-width=".9"') + ci(150, 118, 2.5, '#ffcf83')
+        + pt('M219 125L294 133', 'stroke="#849ec9" stroke-width="1.2" stroke-dasharray="3.5 2.5"') + xm(257, 129, 3.8, 1.5)
+        + pt('M262 157L274 144H347V157Z', 'fill="#162542" stroke="#2d4470" stroke-width=".8"') + rc(295, 134, 18, 10, '#1c2f54', 'rx="1.5" stroke="#7c96c4"')
+        + pt('M304 134v-8m-3 3h6', 'stroke="#8fa8d4" stroke-width="1.1"') + ci(304, 125, 3, '#131f3b', 'stroke="#5c76a8"') + xm(304, 125, 1.6, 1)
+        + tx(58, 170, '10站灯塔·实亮', 8.5, 'class="a b c"') + tx(182, 145, '海岸岩脊', 9, 'class="b c"')
+        + tx(257, 118, '光路截断', 8.5, 'class="m c"') + tx(304, 170, '收报台(暗)', 8.5, 'class="c"');
+    }
+    return svg(360, 186, ttl, g);
+  }
+
+  window.Charts = { beats, matrix, harbor };
+})();
+</script>
+<script>'use strict';
+const $ = s => document.querySelector(s);
+const titles = ['第七次退回','一口雾','六十次心跳','消失的九盏灯'];
+const devices = ['收报台','雾时试验','排报台','全港观测台'];
+const leads = [
+  '13-07 号信又回来了。对岸的放行灯，明明亮了三次。',
+  '如果那一夜，雾早一拍散去呢？',
+  '七枚退戳还在。把这封信放进第一路，再试一次。',
+  '二十站，至少十二站确认，客轮才能复航。'
+];
+const notes = [
+  '对岸三亮，收报却是暗、暗、亮。信第七次被退回，又记了一笔费用。',
+  '一团雾连挡两拍，三次放行只剩一次。早散一拍，结局就会不同。',
+  '同样六十拍，分三轮发，第一路在第 21、41 拍收到光。前三路各丢一拍。',
+  '第十站仍亮着。岩脊挡住第六至十四站，只有十一站确认。客轮仍停航。'
+];
+const key='fushen.lighthouse.1-4.v1';
+let done=0, stage=0, storage=true;
+try {
+  const s=JSON.parse(localStorage.getItem(key));
+  if(Number.isInteger(s?.done)&&s.done>=0&&s.done<=4)done=s.done;
+  stage=Number.isInteger(s?.stage)&&s.stage>=0&&s.stage<=Math.min(done,3)?s.stage:Math.min(3,done);
+} catch {storage=false}
+let sound=false, context, step, tries, fog, station, bits, order, timers=[], busy=false;
+const pad=n=>String(n).padStart(2,'0');
+function progress(){
+  try {localStorage.setItem(key,JSON.stringify({done,stage}));storage=true}
+  catch {storage=false}
+  $('#save').textContent=done+' / 4　'+(storage?'进度已保存在本机':'仅本页保留进度');
+  $('nav').innerHTML=titles.map((t,i)=>`<button data-stage="${i}" aria-label="第${i+1}关 ${t}${i<done?' 已通过':i>done?' 未解锁':''}" ${i>done?'disabled':''} ${i===stage?'aria-current="step"':''} class="${i<done?'done':''}"><b>${pad(i+1)}</b><span>${t}</span></button>`).join('');
+}
+function tone(hz=600,len=.15){
+  if(!sound)return;
+  const t=context.currentTime,o=context.createOscillator(),g=context.createGain();
+  o.frequency.value=hz;
+  g.gain.setValueAtTime(.001,t);
+  g.gain.exponentialRampToValueAtTime(.1,t+.01);
+  g.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(g).connect(context.destination);o.start(t);o.stop(t+len+.02);
+}
+function audioButton(){
+  $('#sound').setAttribute('aria-pressed',sound);
+  $('#sound').innerHTML=`<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h3l5-4v12l-5-4H2zM13 7q3 3 0 6M16 4q5 6 0 12${sound?'':'M2 2l16 16'}"/></svg>音效${sound?'开':'关'}`;
+}
+$('#sound').onclick=async()=>{
+  try{
+    if(!sound){context??=new AudioContext();await context.resume()}
+    sound=!sound;audioButton();tone();
+  } catch {sound=false;$('#sound').textContent='无音效';$('#sound').disabled=true}
+};
+function scene(n){
+  document.querySelectorAll('.scene img').forEach((el,i)=>el.classList.toggle('active',i===n))
+}
+function load(i,focus=true){
+  if(i>done||i<0||i>3)return;
+  timers.forEach(clearTimeout);timers=[];busy=false;
+  stage=i;step=tries=0;fog=1;station=1;bits='111';order='serial';
+  progress();scene([2,1,2,1][i]);
+  $('.kicker').textContent='第'+['一','二','三','四'][i]+'集　／　'+(i===3?'复航调查':'信件编号 13-07');
+  $('#title').textContent=titles[i];$('.lead').textContent=leads[i];$('#device').textContent=devices[i];
+  render(false);
+  if(focus){$('#title').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)load(+b.dataset.stage)};
+$('.reset').onclick=()=>load(stage);
+function controls(sel,items){
+  $(sel).replaceChildren();
+  for(const [label,fn,state] of items){
+    const b=document.createElement('button');b.textContent=label;
+    if(typeof state==='boolean')b.setAttribute('aria-pressed',state);
+    else if(state)b.className=state;
+    b.onclick=()=>{if(!busy)fn(b)};$(sel).append(b);
+  }
+}
+function message(s='',ok=false){
+  $('#status').innerHTML=s?'<p class="'+(ok?'success':'hint')+'">'+s+'</p>':'';
+  if(s)requestAnimationFrame(()=>$('#status').scrollIntoView({block:'nearest'}));
+}
+function miss(...tips){
+  tone(164,.3);message(tips[Math.min(tries++,tips.length-1)]);
+}
+function panel(task,chart,actions=[],tools=[]){
+  $('.task').textContent=task;$('.chart').innerHTML=chart;
+  controls('.tools',tools);controls('.actions',actions);
+}
+function advance(){step++;tries=0;render()}
+function passed(){
+  done=Math.max(done,stage+1);progress();tone(880,.45);
+  controls('.tools',[]);controls('.actions',[[stage<3?'进入下一关':'查看四关线索',()=>stage<3?load(stage+1):summary(),'primary']]);
+  $('.task').textContent=['退回 · 第七枚邮戳','试验结束 · 当夜的记录没有改变','第一路开闸 · 仍是六十拍','还差一个。'][stage];
+  message(notes[stage],true);$('.actions button').focus({preventScroll:true});
+}
+function summary(){
+  scene(0);$('.kicker').textContent='四关已完成';$('#title').textContent='还差一个。';
+  $('.lead').textContent='十一站确认。客轮仍停在港里。';$('#device').textContent='港口档案';
+  panel('沿着 13-07 号信，回看这一路。','<ol class="notes">'+notes.map((n,i)=>'<li><b>'+titles[i]+'</b>'+n+'</li>').join('')+'</ol>',[['重新体验',()=>load(0),'primary']]);
+  message();$('.task').focus({preventScroll:true});window.scrollTo(0,0);
+}
+function beats(s,labels=[1,2,3]){return Charts.beats(s,labels.map(n=>'第'+n+'拍'))}
+function replay(s,labels,onEnd){
+  busy=true;message();controls('.actions',[]);controls('.tools',[]);
+  const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?80:520;
+  $('.task').textContent='正在收报…';$('.chart').scrollIntoView({block:'nearest'});
+  [0,1,2].forEach(i=>timers.push(setTimeout(()=>{
+    const lit=s[i]==='1';scene(lit?2:1);tone(lit?740:205);
+    $('.chart').innerHTML=beats(s.slice(0,i+1)+'?'.repeat(2-i),labels);
+  },delay*i)));
+  timers.push(setTimeout(()=>{busy=false;onEnd()},delay*3));
+}
+function render(focus=true){
+  message();[letter,mist,route,port][stage]();
+  if(focus){$('.task').focus({preventScroll:true});$('.actions').scrollIntoView({block:'nearest'})}
+}
+audioButton();load(stage,false);
+function letter(){
+  if(!step){
+    panel('对岸连亮三次。重放当夜，看看收报台收到了什么。',beats('111'),[['重放当夜',()=>replay('001',[1,2,3],advance),'primary']]);return;
+  }
+  if(step===1){
+    const record=()=>[...bits].map((v,i)=>['第'+(i+1)+'拍 · '+(v==='1'?'亮':'暗'),b=>{
+      const a=[...bits];a[i]=v==='1'?'0':'1';bits=a.join('');message();
+      letter();$('.tools button:nth-child('+(i+1)+')').focus({preventScroll:true});
+    },v==='1']);
+    panel('上面是收报记录。切换下方三枚按键，让回执与收到的信号一致。',beats('001'),[
+      ['再看一遍',()=>replay('001',[1,2,3],render)],
+      ['核对回执',()=>bits==='001'?advance():miss('回执与收报不符。看灯带，哪几拍没看见光？','没看见光就记暗。逐拍对照，别照抄对岸的原录。'),'primary']
+    ],record());return;
+  }
+  panel('三拍至少两亮才放行。你会给这封信盖哪枚戳？',beats(bits),[
+    ['放行',()=>miss('放行看的是收到的亮光。','把暗的两拍除去，够两亮吗？')],['退回',passed]
+  ]);
+}
+function mist(){
+  const received='0'.repeat(fog)+'1'.repeat(3-fog);
+  const correct=step?2:1;
+  const test=()=>{
+    if(fog!==correct){
+      miss(step?'从同一刻起，雾比刚才晚一拍散。':'先试最短的一口雾。',step?'第一次挡一拍，现在再多挡一拍。':'让第二拍和第三拍都看见光。');return;
+    }
+    replay(received,[1,2,3],step?passed:advance);
+  };
+  panel(step?'刚才两亮，信能过关。拨回当夜，雾从同一刻起晚一拍才散。调出当夜的收报。':'对岸仍发三亮。假如雾只挡第一拍，怎样才能收到两亮？',beats(received),
+    [[step?'复现当夜':'试发三拍',test,'primary']],
+    [1,2,3].map(n=>['挡'+n+'拍',()=>{fog=n;scene(n===1?2:1);message();mist();$('.tools button:nth-child('+n+')').focus({preventScroll:true})},fog===n]));
+}
+function swap(next){
+  if(next!==order){tries=0;message()}
+  order=next;route();
+  $('.tools [aria-pressed=true]').focus({preventScroll:true});
+}
+function route(){
+  const times=order==='serial'?[1,2,3]:[1,21,41];
+  const rec=times.map(t=>t<=3?'0':'1').join('');
+  if(step===0){
+    panel('二十路各发三次。雾只挡开头三拍。先让第一路连发，看看这封信能否通过。',beats('???',times),
+      [['第一路连发',()=>replay(rec,times,advance),'primary']]);return;
+  }
+  if(step===1){
+    panel('第 1、2、3 拍全暗。仍用六十拍，怎样排才能让第一路收到两亮？',beats(order==='serial'?'000':'???',times),
+      [['试发新排程',()=>{
+        if(order==='serial'){miss('同一团雾仍挡住前三拍。','把另外十九路排进两次发报之间。别路的光不能替这封信投票。');return}
+        replay(rec,times,advance);
+      },'primary']],
+      [['逐路连发',()=>swap('serial'),order==='serial'],
+       ['分三轮发',()=>swap('round'),order==='round']]);return;
+  }
+  if(step===2){
+    panel('同一封信，连发三暗。改到第 1、21、41 拍后，收到了两亮。剩下的两次遮挡去了哪里？',beats(rec,times),
+      [['拉远看全港',advance,'primary']]);return;
+  }
+  panel('每列一条邮路，每路只算自己的三拍。对照两种排程，分轮后有几路各丢了一拍？',Charts.matrix(order),
+    [1,3,20].map(n=>[n+' 路',()=>{
+      if(order==='serial'){miss('先换到分轮记录，找到信件通过的那一次。','逐路连发只用于对照。切到分三轮发，再看暗灯。');return}
+      n===3?passed():miss('数有暗灯的列，不要数亮灯。','前三拍分给了不同的邮路。看第一行，几个位置没有光？')
+    }]),[['逐路连发',()=>swap('serial'),order==='serial'],
+         ['分三轮发',()=>swap('round'),order==='round']]);
+}
+function port(){
+  const view=Charts.harbor(['fog','clear','ridge','ridge'][step]);
+  if(!step){
+    panel('每站三轮至少两亮才确认。连续三轮，同一片站点都没收到光。先怎样排除短雾？',view,[
+      ['立刻重发',()=>miss('雾还没散，重发仍然分不清原因。','只改变能见度，其他条件不动。')],
+      ['等雾散再测',()=>{scene(2);advance()}]
+    ]);return;
+  }
+  if(step===1){
+    panel('雾散了，九站依旧全暗。拖动标尺，绕到这片暗区正中那座站的背后。',view,
+      [['查看站后',()=>station===10?advance():miss(station<6||station>14?'这里能收到光。先找连续暗下去的九站。':'这里在暗区，但还没到正中。','第六至十四站，正中那站左右各有四座暗站。'),'primary']]);
+    $('.tools').innerHTML='<input type="range" min="1" max="20" value="'+station+'" aria-label="选择信号站"><output>第 '+pad(station)+' 站</output>';
+    $('input').oninput=e=>{station=+e.target.value;$('output').textContent='第 '+pad(station)+' 站';message()};return;
+  }
+  if(step===2){
+    panel('第十站的灯还在亮。雾已经散了，收报台为什么仍看不见？',view,
+      [['灯坏了',()=>miss('站后能看见灯光。','沿着光束找，它在哪里停了？')],['岩脊挡光',advance],['短雾未散',()=>miss('刚才已在晴空下复测。','沿着光束看，灯塔和收报台之间还有什么？')]]);return;
+  }
+  panel('岩脊挡住第六至十四站。客轮需要十二站确认。现在能复航吗？',view,[
+    ['能，灯还亮着',()=>miss('亮灯和收报台收到光，是两件事。','二十站扣掉九站，够十二站吗？')],
+    ['不能，仍差一站',passed]
+  ]);
+}
+</script>
+</body></html>
